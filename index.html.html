@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة تعليم الرياضيات - الصف الثامن</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #3b82f6;
+            --accent-color: #60a5fa;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --light-bg: #f0f9ff;
+            --card-bg: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            
+            /* Dark Mode Colors */
+            --dark-bg: #0f172a;
+            --dark-card: #1e293b;
+            --dark-text: #f1f5f9;
+            --dark-text-secondary: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, var(--light-bg), #e0f2fe);
+            color: var(--text-primary);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, var(--dark-bg), #1e293b);
+            color: var(--dark-text);
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .dark-mode header {
+            background: linear-gradient(135deg, #1e40af, #2563eb);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+            background: rgba(255,255,255,0.2);
+            padding: 8px;
+            border-radius: 10px;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav ul li a:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        .theme-toggle {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.25);
+            transform: scale(1.1);
+        }
+        
+        main {
+            padding: 2rem 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 2rem;
+            flex: 1;
+        }
+        
+        .sidebar {
+            width: 320px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .dark-mode .sidebar {
+            background: var(--dark-card);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .sidebar h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            text-align: center;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        .dark-mode .sidebar h3 {
+            color: var(--accent-color);
+        }
+        
+        .sidebar .class-item {
+            padding: 1rem 1.25rem;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            background: #f8fafc;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            font-size: 1rem;
+        }
+
+        .dark-mode .sidebar .class-item {
+            background: #334155;
+            border-color: #475569;
+        }
+        
+        .sidebar .class-item:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            transform: translateX(-8px) scale(1.02);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+        }
+        
+        .content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        section {
+            display: none;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            min-height: 500px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .dark-mode section {
+            background: var(--dark-card);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dark-mode h2 {
+            color: var(--accent-color);
+        }
+        
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .dark-mode p {
+            color: var(--dark-text-secondary);
+        }
+        
+        .lesson-item {
+            background: #f8fafc;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        .dark-mode .lesson-item {
+            background: #334155;
+            border-color: #475569;
+        }
+        
+        .lesson-item:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+            transform: translateX(-8px) scale(1.02);
+        }
+
+        .lesson-item .lesson-meta {
+            margin-right: auto;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .dark-mode .form-group label {
+            color: var(--dark-text);
+        }
+        
+        input[type="text"], input[type="password"] {
+            padding: 1rem 1.25rem;
+            width: 100%;
+            max-width: 400px;
+            margin: 0.25rem 0;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            background: #f8fafc;
+        }
+
+        .dark-mode input[type="text"], 
+        .dark-mode input[type="password"] {
+            background: #334155;
+            border-color: #475569;
+            color: var(--dark-text);
+        }
+        
+        input[type="text"]:focus, input[type="password"]:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            transform: scale(1.02);
+        }
+        
+        button {
+            font-family: 'Cairo', sans-serif;
+            border: none;
+            outline: none;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #64748b, #475569);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #475569, #64748b);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            transform: scale(1.05);
+        }
+
+        .admin-panel {
+            background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-top: 2rem;
+            border: 2px solid var(--accent-color);
+        }
+
+        .dark-mode .admin-panel {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            border-color: var(--accent-color);
+        }
+
+        .student-management {
+            margin-top: 1rem;
+        }
+
+        .student-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            background: white;
+        }
+
+        .dark-mode .student-list {
+            background: #334155;
+            border-color: #475569;
+        }
+
+        .student-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            gap: 1rem;
+        }
+
+        .dark-mode .student-item {
+            border-bottom-color: #475569;
+        }
+
+        .student-item:last-child {
+            border-bottom: none;
+        }
+
+        .student-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .confirmation-dialog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .confirmation-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .dark-mode .confirmation-content {
+            background: var(--dark-card);
+            color: var(--dark-text);
+        }
+
+        .confirmation-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            font-size: 1rem;
+            margin-top: auto;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+        }
+
+        .dark-mode footer {
+            background: linear-gradient(135deg, #1e40af, #2563eb);
+        }
+        
+        .message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .dark-mode .success {
+            background: #064e3b;
+            color: #34d399;
+            border-color: #047857;
+        }
+        
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .dark-mode .error {
+            background: #7f1d1d;
+            color: #fca5a5;
+            border-color: #dc2626;
+        }
+
+        .user-info {
+            background: rgba(255,255,255,0.15);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.3);
+            transform: scale(1.05);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, var(--card-bg), #f8fafc);
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode .feature-card {
+            background: linear-gradient(135deg, var(--dark-card), #334155);
+            border-color: #475569;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .dark-mode .feature-card i {
+            color: var(--accent-color);
+        }
+
+        .premium-badge {
+            background: linear-gradient(135deg, var(--warning-color), #f59e0b);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        
+        @media (max-width: 1024px) {
+            main {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                position: relative;
+                top: 0;
+                margin-bottom: 1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+                padding: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+            
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .student-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .student-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            nav ul {
+                gap: 0.75rem;
+            }
+            
+            nav ul li a {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+            
+            section {
+                padding: 1.25rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-calculator"></i>
+            <span>منصة الرياضيات - الصف الثامن</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" id="nav-home"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="#" id="nav-classes"><i class="fas fa-book"></i> الدروس</a></li>
+                <li><a href="#" id="nav-contact"><i class="fas fa-phone"></i> تواصل</a></li>
+                <li id="user-nav" style="display: none;">
+                    <span class="user-info">
+                        <i class="fas fa-user"></i>
+                        <span id="user-info"></span>
+                    </span>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        خروج
+                    </button>
+                </li>
+                <li id="auth-nav">
+                    <a href="#" id="nav-login"><i class="fas fa-key"></i> دخول</a>
+                </li>
+                <li>
+                    <button class="theme-toggle" onclick="toggleTheme()">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="sidebar">
+            <h3><i class="fas fa-graduation-cap"></i> منهج الصف الثامن</h3>
+            <div id="sidebar-classes">
+                <div class="class-item" onclick="showSection('classes')">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>النسب والتناسب</span>
+                </div>
+                <div class="class-item" onclick="showSection('classes')">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>الدوال والعلاقات</span>
+                </div>
+                <div class="class-item" onclick="showSection('classes')">
+                    <i class="fas fa-superscript"></i>
+                    <span>الجبر والمعادلات</span>
+                </div>
+                <div class="class-item" onclick="showSection('classes')">
+                    <i class="fas fa-shapes"></i>
+                    <span>الهندسة والقياس</span>
+                </div>
+                <div class="class-item" onclick="showSection('classes')">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>الإحصاء والاحتمال</span>
+                </div>
+            </div>
+
+            <div class="admin-panel" id="admin-panel" style="display: none;">
+                <h4><i class="fas fa-cogs"></i> لوحة التحكم</h4>
+                <p>مرحباً يا مسؤول!</p>
+                
+                <div class="student-management">
+                    <button class="btn" style="width: 100%; margin-bottom: 1rem;" onclick="showAddStudentForm()">
+                        <i class="fas fa-user-plus"></i>
+                        إضافة طالب جديد
+                    </button>
+                    
+                    <div class="student-list" id="student-list">
+                        <!-- سيتم ملؤها بالطلاب -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <section id="section-home" class="active">
+                <h2><i class="fas fa-star"></i> مرحباً بكم في منصة الصف الثامن</h2>
+                <p>منصة تعليمية متكاملة مخصصة لطلاب الصف الثامن - إعداد لامتحان LGS</p>
+                <p>🎯 <strong>منصة حصرية للطلاب المسجلين فقط</strong></p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-video"></i>
+                        <h4>فيديوهات تعليمية</h4>
+                        <p>شرح مفصل لكل درس</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-tasks"></i>
+                        <h4>تمارين تفاعلية</h4>
+                        <p>تدريبات متنوعة</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>متابعة التقدم</h4>
+                        <p>تقييم مستمر</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-award"></i>
+                        <h4>شهادات معتمدة</h4>
+                        <p>تقدير للإنجازات</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem; padding: 1.5rem; background: #f0f9ff; border-radius: 16px; border-right: 4px solid var(--primary-color);">
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">
+                        <i class="fas fa-info-circle"></i>
+                        معلومات التسجيل
+                    </h4>
+                    <p>للتسجيل في المنصة، كل طالب يحتاج إلى:</p>
+                    <p>✅ <strong>اسم المستخدم:</strong> اسم الطالب المسجل في النظام</p>
+                    <p>✅ <strong>كلمة المرور:</strong> كلمة مرور فريدة لكل طالب</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--warning-color);">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        كلمة المرور فردية ومخصصة لكل طالب
+                    </p>
+                </div>
+            </section>
+
+            <section id="section-classes">
+                <h2><i class="fas fa-book-open"></i> دروس الصف الثامن</h2>
+                <div id="lessons-container">
+                    <div class="lesson-item" onclick="showLesson('ratios')">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>النسب والتناسب</span>
+                        <span class="lesson-meta">مستوى متقدم</span>
+                    </div>
+                    <div class="lesson-item" onclick="showLesson('functions')">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>الدوال والعلاقات</span>
+                        <span class="lesson-meta">مستوى متوسط</span>
+                    </div>
+                    <div class="lesson-item" onclick="showLesson('algebra')">
+                        <i class="fas fa-superscript"></i>
+                        <span>الجبر والمعادلات</span>
+                        <span class="lesson-meta">مستوى متقدم</span>
+                    </div>
+                    <div class="lesson-item" onclick="showLesson('geometry')">
+                        <i class="fas fa-shapes"></i>
+                        <span>الهندسة والقياس</span>
+                        <span class="lesson-meta">مستوى مبتدئ</span>
+                    </div>
+                    <div class="lesson-item" onclick="showLesson('statistics')">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>الإحصاء والاحتمال</span>
+                        <span class="lesson-meta">مستوى متوسط</span>
+                    </div>
+                </div>
+
+                <div id="premium-content" style="display: none; margin-top: 2rem;">
+                    <h3><i class="fas fa-crown"></i> محتوى حصري للمسجلين</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                        <div class="feature-card">
+                            <i class="fas fa-play-circle"></i>
+                            <h4>فيديوهات الشرح</h4>
+                            <span class="premium-badge">حصري</span>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-file-download"></i>
+                            <h4>ملخصات دراسية</h4>
+                            <span class="premium-badge">حصري</span>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-gamepad"></i>
+                            <h4>تمارين تفاعلية</h4>
+                            <span class="premium-badge">حصري</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-contact">
+                <h2><i class="fas fa-headset"></i> تواصل مع المسؤول</h2>
+                <p>للاستفسارات حول المنصة أو المحتوى التعليمي:</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                    <div class="feature-card">
+                        <i class="fas fa-phone"></i>
+                        <h4>الهاتف</h4>
+                        <p>+90 123 456 7890</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-envelope"></i>
+                        <h4>البريد الإلكتروني</h4>
+                        <p>admin@math8.com</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-clock"></i>
+                        <h4>أوقات الدعم</h4>
+                        <p>9:00 ص - 5:00 م</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-login">
+                <h2><i class="fas fa-key"></i> تسجيل الدخول</h2>
+                <div class="form-group">
+                    <label for="login-username"><i class="fas fa-user"></i> اسم المستخدم:</label>
+                    <input type="text" id="login-username" placeholder="أدخل اسم المستخدم">
+                </div>
+                <div class="form-group">
+                    <label for="login-password"><i class="fas fa-lock"></i> كلمة المرور:</label>
+                    <input type="password" id="login-password" placeholder="أدخل كلمة المرور">
+                </div>
+                <button class="btn" onclick="loginAccount()">
+                    <i class="fas fa-sign-in-alt"></i>
+                    تسجيل الدخول
+                </button>
+                <div id="login-msg" class="message"></div>
+
+                <div style="margin-top: 2rem; padding: 1.5rem; background: #f0f9ff; border-radius: 16px;">
+                    <h4 style="color: var(--primary-color); margin-bottom: 1rem;">
+                        <i class="fas fa-info-circle"></i>
+                        معلومات الدخول
+                    </h4>
+                    <p><strong>كل طالب لديه كلمة مرور فريدة</strong></p>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-secondary);">
+                        أدخل اسم المستخدم وكلمة المرور المخصصة لك
+                    </p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>منصة الصف الثامن الخاصة - جميع الحقوق محفوظة © 2025</p>
+        <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">
+            <i class="fas fa-shield-alt"></i>
+            المحتوى حصري للطلاب المسجلين فقط
+        </p>
+    </footer>
+
+    <script>
+        // نظام إدارة الطلاب بكلمات مرور فردية
+        const STUDENT_SYSTEM = {
+            admin: {
+                username: "admin",
+                password: "admin123",
+                isAdmin: true
+            },
+            students: JSON.parse(localStorage.getItem('students')) || {}
+        };
+
+        let currentUser = null;
+        let isAdmin = false;
+        let studentToDelete = null;
+
+        // حفظ بيانات الطلاب
+        function saveStudents() {
+            localStorage.setItem('students', JSON.stringify(STUDENT_SYSTEM.students));
+        }
+
+        // الوضع الليلي المحسن
+        function toggleTheme() {
+            const body = document.body;
+            const themeBtn = document.querySelector('.theme-toggle i');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                themeBtn.className = 'fas fa-sun';
+                themeBtn.parentNode.style.background = 'rgba(251, 191, 36, 0.2)';
+            } else {
+                themeBtn.className = 'fas fa-moon';
+                themeBtn.parentNode.style.background = 'rgba(255,255,255,0.15)';
+            }
+            
+            localStorage.setItem('darkMode', body.classList.contains('dark-mode'));
+        }
+
+        // تحميل الوضع المحفوظ
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedDarkMode = localStorage.getItem('darkMode') === 'true';
+            if (savedDarkMode) {
+                document.body.classList.add('dark-mode');
+                document.querySelector('.theme-toggle i').className = 'fas fa-sun';
+            }
+
+            // تحميل المستخدم إذا كان مسجلاً
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = savedUser;
+                isAdmin = (savedUser === 'admin');
+                updateUIAfterLogin();
+                if (isAdmin) {
+                    updateStudentList();
+                }
+            }
+
+            // تهيئة بعض الطلاب الافتراضيين للمثال
+            if (Object.keys(STUDENT_SYSTEM.students).length === 0) {
+                STUDENT_SYSTEM.students = {
+                    "أحمد محمد": { 
+                        password: "ahmed123", 
+                        createdAt: new Date().toLocaleDateString('ar-EG') 
+                    },
+                    "فاطمة علي": { 
+                        password: "fatima456", 
+                        createdAt: new Date().toLocaleDateString('ar-EG') 
+                    },
+                    "يوسف إبراهيم": { 
+                        password: "youssef789", 
+                        createdAt: new Date().toLocaleDateString('ar-EG') 
+                    }
+                };
+                saveStudents();
+            }
+        });
+
+        // إدارة التنقل
+        const sections = {
+            home: document.getElementById("section-home"),
+            classes: document.getElementById("section-classes"),
+            contact: document.getElementById("section-contact"),
+            login: document.getElementById("section-login")
+        };
+
+        function showSection(name) {
+            Object.values(sections).forEach(section => {
+                section.classList.remove("active");
+            });
+            sections[name].classList.add("active");
+            updateActiveNav(name);
+        }
+
+        function updateActiveNav(activeSection) {
+            const navItems = document.querySelectorAll('nav ul li a');
+            navItems.forEach(item => {
+                item.style.background = 'transparent';
+            });
+            
+            const activeNavMap = {
+                'home': 'nav-home',
+                'classes': 'nav-classes',
+                'contact': 'nav-contact',
+                'login': 'nav-login'
+            };
+            
+            if (activeNavMap[activeSection]) {
+                document.getElementById(activeNavMap[activeSection]).style.background = 'rgba(255,255,255,0.2)';
+            }
+        }
+
+        // إعداد أزرار التنقل
+        document.getElementById("nav-home").addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection("home");
+        });
+        
+        document.getElementById("nav-classes").addEventListener('click', (e) => {
+            e.preventDefault();
+            if (currentUser) {
+                showSection("classes");
+            } else {
+                showSection("login");
+                showMessage(document.getElementById("login-msg"), "يجب تسجيل الدخول أولاً", "error");
+            }
+        });
+        
+        document.getElementById("nav-contact").addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection("contact");
+        });
+        
+        document.getElementById("nav-login").addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection("login");
+        });
+
+        // تسجيل الدخول بنظام كلمات المرور الفردية
+        function loginAccount() {
+            const username = document.getElementById("login-username").value.trim();
+            const password = document.getElementById("login-password").value.trim();
+            const msg = document.getElementById("login-msg");
+
+            if (!username || !password) {
+                showMessage(msg, "الرجاء إدخال جميع البيانات", "error");
+                return;
+            }
+
+            // التحقق من المسؤول
+            if (username === STUDENT_SYSTEM.admin.username && password === STUDENT_SYSTEM.admin.password) {
+                currentUser = username;
+                isAdmin = true;
+                showMessage(msg, `مرحباً يا مسؤول! ✅`, "success");
+                updateUIAfterLogin();
+                updateStudentList();
+            }
+            // التحقق من الطلاب
+            else if (STUDENT_SYSTEM.students[username] && STUDENT_SYSTEM.students[username].password === password) {
+                currentUser = username;
+                isAdmin = false;
+                showMessage(msg, `مرحباً ${username}! ✅`, "success");
+                updateUIAfterLogin();
+            }
+            else {
+                showMessage(msg, "اسم المستخدم أو كلمة المرور غير صحيحة", "error");
+                return;
+            }
+
+            setTimeout(() => {
+                showSection("classes");
+                clearLoginForm();
+                localStorage.setItem('currentUser', username);
+            }, 1500);
+        }
+
+        // تحديث الواجهة بعد تسجيل الدخول
+        function updateUIAfterLogin() {
+            document.getElementById('user-info').textContent = currentUser;
+            document.getElementById('user-nav').style.display = 'flex';
+            document.getElementById('auth-nav').style.display = 'none';
+            document.getElementById('premium-content').style.display = 'block';
+            
+            if (isAdmin) {
+                document.getElementById('admin-panel').style.display = 'block';
+                updateStudentList();
+            }
+        }
+
+        // إضافة طالب جديد
+        function showAddStudentForm() {
+            const username = prompt("أدخل اسم المستخدم للطالب الجديد:");
+            if (!username) return;
+
+            const password = prompt("أدخل كلمة المرور للطالب الجديد:");
+            if (!password) return;
+
+            if (STUDENT_SYSTEM.students[username]) {
+                alert("اسم المستخدم موجود مسبقاً!");
+                return;
+            }
+
+            STUDENT_SYSTEM.students[username] = {
+                password: password,
+                createdAt: new Date().toLocaleDateString('ar-EG')
+            };
+
+            saveStudents();
+            updateStudentList();
+            alert(`تم إضافة الطالب ${username} بنجاح!\nكلمة المرور: ${password}`);
+        }
+
+        // تحديث قائمة الطلاب
+        function updateStudentList() {
+            const studentList = document.getElementById('student-list');
+            studentList.innerHTML = '';
+
+            if (Object.keys(STUDENT_SYSTEM.students).length === 0) {
+                studentList.innerHTML = '<p style="text-align: center; color: var(--text-secondary);">لا يوجد طلاب مسجلين</p>';
+                return;
+            }
+
+            for (const [username, data] of Object.entries(STUDENT_SYSTEM.students)) {
+                const studentItem = document.createElement('div');
+                studentItem.className = 'student-item';
+                studentItem.innerHTML = `
+                    <div>
+                        <strong>${username}</strong>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">
+                            <i class="fas fa-calendar"></i> مسجل في: ${data.createdAt}
+                        </div>
+                    </div>
+                    <div class="student-actions">
+                        <button class="btn-secondary" onclick="resetStudentPassword('${username}')">
+                            <i class="fas fa-key"></i>
+                            تغيير كلمة المرور
+                        </button>
+                        <button class="btn-danger" onclick="confirmDeleteStudent('${username}')">
+                            <i class="fas fa-trash"></i>
+                            حذف
+                        </button>
+                    </div>
+                `;
+                studentList.appendChild(studentItem);
+            }
+        }
+
+        // تأكيد حذف الطالب
+        function confirmDeleteStudent(username) {
+            studentToDelete = username;
+            const dialog = document.createElement('div');
+            dialog.className = 'confirmation-dialog';
+            dialog.innerHTML = `
+                <div class="confirmation-content">
+                    <h3 style="color: var(--danger-color); margin-bottom: 1rem;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        تأكيد الحذف
+                    </h3>
+                    <p>هل أنت متأكد من أنك تريد حذف الطالب <strong>${username}</strong>؟</p>
+                    <p style="color: var(--warning-color); font-size: 0.9rem; margin-top: 0.5rem;">
+                        <i class="fas fa-exclamation-circle"></i>
+                        لا يمكن التراجع عن هذا الإجراء
+                    </p>
+                    <div class="confirmation-buttons">
+                        <button class="btn-danger" onclick="deleteStudent()">
+                            <i class="fas fa-trash"></i>
+                            نعم، احذف
+                        </button>
+                        <button class="btn-secondary" onclick="cancelDelete()">
+                            <i class="fas fa-times"></i>
+                            إلغاء
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(dialog);
+        }
+
+        // حذف الطالب
+        function deleteStudent() {
+            if (studentToDelete) {
+                delete STUDENT_SYSTEM.students[studentToDelete];
+                saveStudents();
+                updateStudentList();
+                
+                // إغلاق نافذة التأكيد
+                const dialog = document.querySelector('.confirmation-dialog');
+                if (dialog) {
+                    dialog.remove();
+                }
+                
+                // إظهار رسالة نجاح
+                const msg = document.getElementById('login-msg');
+                if (msg) {
+                    showMessage(msg, `تم حذف الطالب ${studentToDelete} بنجاح`, "success");
+                }
+                
+                studentToDelete = null;
+            }
+        }
+
+        // إلغاء الحذف
+        function cancelDelete() {
+            const dialog = document.querySelector('.confirmation-dialog');
+            if (dialog) {
+                dialog.remove();
+            }
+            studentToDelete = null;
+        }
+
+        // إعادة تعيين كلمة مرور الطالب
+        function resetStudentPassword(username) {
+            const newPassword = prompt(`أدخل كلمة المرور الجديدة للطالب ${username}:`);
+            if (newPassword && newPassword.length >= 4) {
+                STUDENT_SYSTEM.students[username].password = newPassword;
+                saveStudents();
+                alert(`تم تغيير كلمة المرور للطالب ${username}`);
+                updateStudentList();
+            } else if (newPassword) {
+                alert("كلمة المرور يجب أن تكون 4 أحرف على الأقل");
+            }
+        }
+
+        // تسجيل الخروج
+        function logout() {
+            currentUser = null;
+            isAdmin = false;
+            document.getElementById('user-nav').style.display = 'none';
+            document.getElementById('auth-nav').style.display = 'flex';
+            document.getElementById('admin-panel').style.display = 'none';
+            document.getElementById('premium-content').style.display = 'none';
+            localStorage.removeItem('currentUser');
+            showSection("home");
+        }
+
+        // عرض الدرس
+        function showLesson(lessonId) {
+            if (!currentUser) {
+                showSection("login");
+                showMessage(document.getElementById("login-msg"), "يجب تسجيل الدخول أولاً", "error");
+                return;
+            }
+            
+            const lessonNames = {
+                'ratios': 'النسب والتناسب',
+                'functions': 'الدوال والعلاقات', 
+                'algebra': 'الجبر والمعادلات',
+                'geometry': 'الهندسة والقياس',
+                'statistics': 'الإحصاء والاحتمال'
+            };
+            
+            alert(`جاري تحميل درس: ${lessonNames[lessonId]}\n\nهذا المحتوى متاح للمستخدمين المسجلين فقط!`);
+        }
+
+        // وظائف مساعدة
+        function showMessage(element, text, type) {
+            element.textContent = text;
+            element.className = "message " + type;
+        }
+
+        function clearLoginForm() {
+            document.getElementById("login-username").value = "";
+            document.getElementById("login-password").value = "";
+            document.getElementById("login-msg").textContent = "";
+            document.getElementById("login-msg").className = "message";
+        }
+    </script>
+</body>
+</html>
